@@ -40,14 +40,18 @@ def main():
     criterion = nn.CrossEntropyLoss()
 
     epochs = 5
+    n_batches = len(train_loader)
     for epoch in range(epochs):
         model.train()
-        for x, y in train_loader:
+        for i, (x, y) in enumerate(train_loader, start=1):
             x, y = x.to(device), y.to(device)
             optimizer.zero_grad()
             loss = criterion(model(x), y)
             loss.backward()
             optimizer.step()
+
+            if i % 50 == 0 or i == n_batches:
+                print(f"Epoch {epoch + 1}/{epochs} - batch {i}/{n_batches} - loss: {loss.item():.4f}", flush=True)
 
         model.eval()
         correct = 0
@@ -58,7 +62,7 @@ def main():
                 preds = model(x).argmax(dim=1)
                 correct += (preds == y).sum().item()
                 total += y.size(0)
-        print(f"Epoch {epoch + 1}/{epochs} - test accuracy: {correct / total:.4f}")
+        print(f"Epoch {epoch + 1}/{epochs} - test accuracy: {correct / total:.4f}", flush=True)
 
     torch.save(model.state_dict(), "model.pt")
     print("Modelo guardado en model.pt")
