@@ -1,0 +1,28 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  margin-top: 40px;
+}
+
+canvas {
+  border: 2px solid #333;
+  background: white;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.controls {
+  margin-top: 12px;
+}
+
+button {
+  font-size: 16px;
+  padding: 8px 16px;
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 28px;
+}
